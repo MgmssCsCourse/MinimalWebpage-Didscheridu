@@ -1,50 +1,78 @@
 <!DOCTYPE html>
+<!-- Sagt dem Browser: Das ist eine moderne HTML5-Seite -->
 <html lang="de">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Countdown</title>
-  <!-- ABSCHNITT: Styles (Aussehen: Farben, Schrift, Abstände) -->
-  <style>
-  </style>
-</head>
-<body>
+<!-- lang="de" = Die Seite ist auf Deutsch -->
 
-  <!-- ABSCHNITT 1: KOPFBEREICH -->
-  <!-- Hier steht der Name des Events und das Datum. -->
+<head>
+  <!-- Im Kopf stehen Infos ÜBER die Seite, die man nicht sieht -->
+
+  <meta charset="UTF-8">
+  <!-- Sorgt dafür, dass Umlaute (ä, ö, ü) richtig angezeigt werden -->
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Macht die Seite auf Handys richtig skalierbar -->
+
+  <title>Countdown</title>
+  <!-- Das steht im Browser-Tab oben -->
+
+  <!-- HINWEIS: Hier kannst du später deine style.css einbinden, z. B.: -->
+  <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+
+<body>
+  <!-- Im Body steht alles, was man auf der Seite SEHT -->
+
+  <!-- ===== KOPFBEREICH: Name und Datum des Events ===== -->
   <header>
-    <h1>Name des Events</h1>
-    <p>Datum und Uhrzeit</p>
+    <!-- Diese beiden Texte füllt main.js später automatisch aus -->
+    <h1 id="event-name">Name des Events</h1>
+    <p id="event-datum">Datum und Uhrzeit</p>
   </header>
 
-  <!-- ABSCHNITT 2: ZEITANZEIGE -->
-  <!-- Vier Kacheln: Tage, Stunden, Minuten, Sekunden. -->
-  <!-- Die Zahlen werden per Script jede Sekunde aktualisiert. -->
+  <!-- ===== COUNTDOWN-BEREICH: Die 4 Kacheln ===== -->
   <section id="zeit">
-    <div>Tage</div>
-    <div>Stunden</div>
-    <div>Minuten</div>
-    <div>Sekunden</div>
+    <!-- Jede Kachel hat einen "wert" (die Zahl, die main.js updated)
+         und eine Beschriftung darunter -->
+    <div class="kachel">
+      <span class="wert" id="tage">0</span>
+      Tage
+    </div>
+    <div class="kachel">
+      <span class="wert" id="stunden">0</span>
+      Stunden
+    </div>
+    <div class="kachel">
+      <span class="wert" id="minuten">0</span>
+      Minuten
+    </div>
+    <div class="kachel">
+      <span class="wert" id="sekunden">0</span>
+      Sekunden
+    </div>
   </section>
 
-  <!-- ABSCHNITT 3: MELDUNG BEI ABGELAUFENER ZEIT -->
-  <!-- Wird angezeigt, sobald der Termin erreicht ist (z. B. „Es ist so weit!"). -->
-  <!-- Ist am Anfang versteckt. -->
+  <!-- ===== ABGELAUFEN-MELDUNG ===== -->
+  <!-- "hidden" bedeutet: unsichtbar. main.js zeigt sie, wenn der Countdown bei 0 ist -->
   <div id="fertig" hidden>Es ist so weit!</div>
 
-  <!-- ABSCHNITT 4: EINGABEFORMULAR -->
-  <!-- Name und Datum des Events eingeben und speichern. -->
+  <!-- ===== FORMULAR: Neues Event festlegen ===== -->
   <form id="formular">
-    <input type="text" placeholder="Name des Events">
-    <input type="datetime-local">
+    <!-- Textfeld für den Namen des Events -->
+    <input type="text" id="eingabe-name" placeholder="Name des Events">
+
+    <!-- Datumsfeld: Der Browser zeigt einen Kalender an -->
+    <input type="datetime-local" id="eingabe-datum">
+
+    <!-- Button zum Speichern -->
     <button type="submit">Speichern</button>
   </form>
 
-  
-  <footer>
-  </footer>
-  <!-- Hier kommen: Zeit berechnen, Anzeige aktualisieren, -->
-  <!-- Eingaben speichern und die Meldung bei Ablauf zeigen. -->
+  <!-- ===== FUSSBEREICH (leer, für später) ===== -->
+  <footer></footer>
+
+  <!-- ===== WICHTIGSTER TEIL: Das Skript einbinden ===== -->
+  <!-- "defer" = Das Skript lädt erst, wenn das komplette HTML fertig ist.
+       So findet main.js alle Elemente oben garantiert vor. -->
   <script src="main.js" defer></script>
 
 </body>
