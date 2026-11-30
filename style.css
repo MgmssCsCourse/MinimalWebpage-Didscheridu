@@ -1,1 +1,82 @@
 /* hier das aussehen des timers */
+/* ===== style.css – einfaches Design für den Countdown ===== */
+
+/* Grundlayout: dunkler Hintergrund, helle Schrift */
+body {
+  font-family: Arial, sans-serif;
+  background: #1e1e2e;
+  color: #f0f0f0;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* Kopfzeile */
+header h1 {
+  color: #89b4fa;
+  margin-bottom: 5px;
+}
+
+header p {
+  color: #a6a6b5;
+}
+
+/* Die 4 Kacheln nebeneinander */
+#zeit {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;      /* bricht auf Handys um */
+  margin: 30px 0;
+}
+
+/* Eine einzelne Kachel */
+.kachel {
+  background: #2b2b3d;
+  border-radius: 10px;
+  padding: 20px 25px;
+  min-width: 90px;
+}
+
+/* Die große Zahl in der Kachel */
+.kachel .wert {
+  display: block;
+  font-size: 2.2em;
+  font-weight: bold;
+  color: #a6e3a1;
+}
+
+/* Die "Es ist so weit!"-Meldung */
+#fertig {
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #f38ba8;
+  margin: 20px 0;
+}
+
+/* Formular unten */
+form {
+  margin-top: 20px;
+}
+
+input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  margin: 5px;
+  background: #2b2b3d;
+  color: #f0f0f0;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #89b4fa;
+  color: #1e1e2e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a6e3a1;
+}
