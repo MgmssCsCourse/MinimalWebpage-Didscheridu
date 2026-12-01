@@ -1,80 +1,59 @@
 <!DOCTYPE html>
-<!-- Sagt dem Browser: Das ist eine moderne HTML5-Seite -->
 <html lang="de">
-<!-- lang="de" = Die Seite ist auf Deutsch -->
-
 <head>
-  <link rel="stylesheet" href="style.css">
-  <!-- Im Kopf stehen Infos ÜBER die Seite, die man nicht sieht -->
-
-  <meta charset="UTF-8">
-  <!-- Sorgt dafür, dass Umlaute (ä, ö, ü) richtig angezeigt werden -->
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Macht die Seite auf Handys richtig skalierbar -->
-
-  <title>Countdown</title>
-  <!-- Das steht im Browser-Tab oben -->
-
-  <!-- HINWEIS: Hier kannst du später deine style.css einbinden, z. B.: -->
-  <!-- <link rel="stylesheet" href="style.css"> -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown-Timer</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- Im Body steht alles, was man auf der Seite SEHT -->
+    <main class="container">
+        <!-- Kopfzeile: Event-Name und Datum -->
+        <header>
+            <h1 id="eventTitel">Countdown</h1>
+            <p id="eventDatumAnzeige">Noch kein Event gesetzt</p>
+        </header>
 
-  <!-- ===== KOPFBEREICH: Name und Datum des Events ===== -->
-  <header>
-    <!-- Diese beiden Texte füllt main.js später automatisch aus -->
-    <h1 id="event-name">Name des Events</h1>
-    <p id="event-datum">Datum und Uhrzeit</p>
-  </header>
+        <!-- Die vier Countdown-Kacheln -->
+        <section class="countdown">
+            <div class="kachel">
+                <span id="tage" class="zahl">--</span>
+                <span class="label">Tage</span>
+            </div>
+            <div class="kachel">
+                <span id="stunden" class="zahl">--</span>
+                <span class="label">Stunden</span>
+            </div>
+            <div class="kachel">
+                <span id="minuten" class="zahl">--</span>
+                <span class="label">Minuten</span>
+            </div>
+            <div class="kachel">
+                <span id="sekunden" class="zahl">--</span>
+                <span class="label">Sekunden</span>
+            </div>
+        </section>
 
-  <!-- ===== COUNTDOWN-BEREICH: Die 4 Kacheln ===== -->
-  <section id="zeit">
-    <!-- Jede Kachel hat einen "wert" (die Zahl, die main.js updated)
-         und eine Beschriftung darunter -->
-    <div class="kachel">
-      <span class="wert" id="tage">0</span>
-      Tage
-    </div>
-    <div class="kachel">
-      <span class="wert" id="stunden">0</span>
-      Stunden
-    </div>
-    <div class="kachel">
-      <span class="wert" id="minuten">0</span>
-      Minuten
-    </div>
-    <div class="kachel">
-      <span class="wert" id="sekunden">0</span>
-      Sekunden
-    </div>
-  </section>
+        <!-- Meldung, wenn der Countdown abgelaufen ist -->
+        <p id="fertigMeldung" style="display: none;">🎉 Es ist so weit!</p>
 
-  <!-- ===== ABGELAUFEN-MELDUNG ===== -->
-  <!-- "hidden" bedeutet: unsichtbar. main.js zeigt sie, wenn der Countdown bei 0 ist -->
-  <div id="fertig" hidden>Es ist so weit!</div>
+        <!-- Formular: neues Event festlegen -->
+        <form id="eventFormular">
+            <input
+                type="text"
+                id="eventName"
+                placeholder="Name des Events"
+                required
+            >
+            <input
+                type="datetime-local"
+                id="eventDatum"
+                required
+            >
+            <button type="submit">Countdown starten</button>
+        </form>
+    </main>
 
-  <!-- ===== FORMULAR: Neues Event festlegen ===== -->
-  <form id="formular">
-    <!-- Textfeld für den Namen des Events -->
-    <input type="text" id="eingabe-name" placeholder="Name des Events">
-
-    <!-- Datumsfeld: Der Browser zeigt einen Kalender an -->
-    <input type="datetime-local" id="eingabe-datum">
-
-    <!-- Button zum Speichern -->
-    <button type="submit">Speichern</button>
-  </form>
-
-  <!-- ===== FUSSBEREICH (leer, für später) ===== -->
-  <footer></footer>
-
-  <!-- ===== WICHTIGSTER TEIL: Das Skript einbinden ===== -->
-  <!-- "defer" = Das Skript lädt erst, wenn das komplette HTML fertig ist.
-       So findet main.js alle Elemente oben garantiert vor. -->
-  <script src="main.js" defer></script>
-
+    <script src="main.js"></script>
 </body>
 </html>
