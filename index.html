@@ -1,59 +1,29 @@
 <!DOCTYPE html>
+<!-- Countdown Webseite -->
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Countdown-Timer</title>
-    <link rel="stylesheet" href="style.css">
+  <!-- Kopfbereich -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown</title>
+
+  <!-- Später: Hier kommt die CSS-Datei rein -->
 </head>
 <body>
-    <main class="container">
-        <!-- Kopfzeile: Event-Name und Datum -->
-        <header>
-            <h1 id="eventTitel">Countdown</h1>
-            <p id="eventDatumAnzeige">Noch kein Event gesetzt</p>
-        </header>
 
-        <!-- Die vier Countdown-Kacheln -->
-        <section class="countdown">
-            <div class="kachel">
-                <span id="tage" class="zahl">--</span>
-                <span class="label">Tage</span>
-            </div>
-            <div class="kachel">
-                <span id="stunden" class="zahl">--</span>
-                <span class="label">Stunden</span>
-            </div>
-            <div class="kachel">
-                <span id="minuten" class="zahl">--</span>
-                <span class="label">Minuten</span>
-            </div>
-            <div class="kachel">
-                <span id="sekunden" class="zahl">--</span>
-                <span class="label">Sekunden</span>
-            </div>
-        </section>
+  <!--
+    PLAN FÜR DIE WEBSEITE:
 
-        <!-- Meldung, wenn der Countdown abgelaufen ist -->
-        <p id="fertigMeldung" style="display: none;">🎉 Es ist so weit!</p>
+    1. Oben eine große Überschrift machen
+       zum Beispiel: "Countdown bis ..."
+    2. Darunter 4 Boxen nebeneinander machen:
+       Tage | Stunden | Minuten | Sekunden
+    3. Darunter einen kleinen Text machen
+    4. Wenn die Zeit um ist, soll ein Text kommen:
+       "Die Zeit ist um!"
+  -->
 
-        <!-- Formular: neues Event festlegen -->
-        <form id="eventFormular">
-            <input
-                type="text"
-                id="eventName"
-                placeholder="Name des Events"
-                required
-            >
-            <input
-                type="datetime-local"
-                id="eventDatum"
-                required
-            >
-            <button type="submit">Countdown starten</button>
-        </form>
-    </main>
+  <!-- Später: Hier kommt die JavaScript-Datei rein -->
 
-    <script src="main.js"></script>
 </body>
 </html>
